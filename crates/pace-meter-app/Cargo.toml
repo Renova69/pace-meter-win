@@ -1,0 +1,26 @@
+[package]
+name = "pace-meter-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Windows 10 system tray, flyout, and mini bar app for Pace Meter"
+
+[[bin]]
+name = "pace-meter"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", features = ["clock"] }
+eframe = "0.31"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "ico", "bmp", "webp"] }
+notify = "8"
+pace-meter-core = { path = "../pace-meter-core" }
+rfd = "0.15"
+
+[target.'cfg(windows)'.dependencies]
+tray-icon = "0.20"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.55"
